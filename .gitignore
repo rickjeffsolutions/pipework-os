@@ -1,0 +1,127 @@
+# pipework-os .gitignore
+# last touched: late tuesday night, never again
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+.installed.cfg
+MANIFEST
+
+# venvs — Kenji named his .venv_pipework and broke my glob for 3 days
+.env/
+.venv/
+venv/
+env/
+.venv_pipework/
+ENV/
+env.bak/
+venv.bak/
+
+# the incident (see slack #incidents 2025-02-11, do NOT ask me about it)
+pipe_voicing_raw_dump.csv
+pipe_voicing_raw_dump_v2.csv
+pipe_voicing_raw_dump_FINAL.csv
+pipe_voicing_raw_dump_FINAL_actually.csv
+*_raw_dump*.csv
+voicing_export_*.csv
+
+# large data / exports in general
+*.csv
+!fixtures/test_*.csv
+data/raw/
+data/interim/
+uploads/tmp/
+*.parquet
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# node (frontend pipe configurator thing, CR-2291 still open btw)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.yarn/install-state.gz
+
+# compiled / bundled
+*.so
+*.dylib
+*.dll
+*.class
+*.o
+*.a
+*.pyc
+dist/
+*.min.js.map
+
+# secrets — TODO: move all of this to vault, Fatima said Q1, it is now Q3
+.env
+.env.local
+.env.*.local
+secrets.yaml
+config/local.py
+config/secrets.py
+credentials.json
+
+# logs
+logs/
+*.log
+*.log.*
+pip-log.txt
+
+# testing
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.hypothesis/
+coverage.xml
+*.cover
+
+# mypy / ruff / misc tooling
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# jupyter (Petrov uses these for "analysis", они никогда не чистятся)
+.ipynb_checkpoints/
+*.ipynb
+
+# database dumps — seriously never again
+*.sql
+*.sqlite
+*.db
+db_backup_*/
+
+# os misc
+Icon
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
